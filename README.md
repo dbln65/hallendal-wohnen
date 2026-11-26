@@ -20,7 +20,7 @@ Die 240 Antwortentwürfe werden in vier Strängen erhoben und bewertet:
 | 3 | verblindete Online-Befragung zur wahrgenommenen Qualität (Teilstichprobe von 120 Entwürfen) | `umfrage/` |
 | 4 | manuelle Inhaltskodierung mit Zweitkodierung: Aussagendeckung, Quellenpassung, Failure Modes, Rückfrageverhalten | `kodierung/` |
 
-**Teilstudie B** ist eine Modellrechnung zur Wirtschaftlichkeit (TCO, modellierter ROI, Break-even, Sensitivitätsanalyse) in drei Szenarien. Einziger Messwert aus Teilstudie A sind die variablen Kosten je Anfrage.
+**Teilstudie B** ist eine Modellrechnung zur Wirtschaftlichkeit (TCO, modellierter ROI über 36 Monate, Amortisationsdauer, Break-even, Sensitivitätsanalyse) in drei Szenarien, getrennt für RAG gegenüber einem Kundenservice ohne KI und für RAG gegenüber LLM-only. Messwerte aus Teilstudie A sind die variablen Kosten je Anfrage, die Latenzdifferenz und die Verteilung der Korrektheitsurteile.
 
 ## Ablauf und Verzeichnisse
 
