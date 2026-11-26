@@ -26,7 +26,7 @@ Die 240 Antwortentwürfe werden in vier Strängen erhoben und bewertet:
 
 | # | Schritt | Dateien | Dokumentation |
 | --- | --- | --- | --- |
-| 1 | Wissensdatenbank: 40 Artikel aus einem Firmensteckbrief erzeugen, automatisch validieren, manuell prüfen | `steckbrief.md`, `plan.csv`, `generate_kb.py`, `validate_kb.py`, `fix_related.py`, `kb/` | [KB.md](KB.md), [REVIEW.md](REVIEW.md), [NACHBEARBEITUNG.md](NACHBEARBEITUNG.md) |
+| 1 | Wissensdatenbank: 40 Artikel aus einem Firmensteckbrief erzeugen, automatisch validieren, manuell prüfen | `steckbrief.md`, `plan.csv`, `generate_kb.py`, `validate_kb.py`, `fix_related.py`, `kb/` | [REVIEW.md](REVIEW.md) |
 | 2 | Ticketset: 120 Haupt- und 10 Pilotanfragen mit Musterantwort, Kernaussagen und Belegartikeln; Teilstichprobe für die Befragung ziehen | `tickets_plan.csv`, `generate_tickets.py`, `validate_tickets.py`, `draw_rating_sample.py`, `tickets/`, `tickets.jsonl` | [TICKETS.md](TICKETS.md) |
 | 3 | Prototyp: Chunking, Embeddings, Vektorsuche (Qdrant), Reranking, Generierung beider Bedingungen; Pilot- und Hauptläufe | `rag/` | [rag/README.md](rag/README.md), [rag/ENTSCHEIDUNGEN.md](rag/ENTSCHEIDUNGEN.md) |
 | 4 | Strang 2: automatisierte Bewertung aller Entwürfe, Stabilitätsprüfung | `judge/` | [judge/README.md](judge/README.md) |
@@ -70,9 +70,16 @@ Der Judge ist bewusst ein anderes Modell als der Generator der Antwortentwürfe 
 
 - **Protokolle:** Jeder Lauf schreibt Modell-ID, Prompt- und Konfigurations-Hashes, Hash der Wissensdatenbank, Tokens, Kosten, Zeitstempel und Git-Stand mit (`*_log.jsonl`, `run_meta.json`, `judge_meta.json`, `meta.json`).
 - **Eingefrorene Stände:** Wissensdatenbank, Tickets, Prototyp, Befragung, Kodierleitfaden und Judge wurden vor ihrer Verwendung eingefroren und mit Git-Tags versehen (`kb-v1.0`, `tickets-v1.0`, `rag-v1.0`, `umfrage-v1.0`, `kodierung-v1.0`, `judge-v1.0`).
+- **Stand der Abgabe:** Der Stand, auf den sich die abgegebene Arbeit bezieht, trägt den Tag `v1.0-abgabe`.
 - **Feste Zufallszahlen:** Reihenfolge der Bedingungen, Blockbildung der Befragung und Stichproben (Zweitkodierung, Stabilitätsprüfung) beruhen auf festen Seeds.
 - **Verblindung:** Die Ergebnisse der Stränge 2 bis 4 werden erst ausgewertet, wenn die manuelle Kodierung im Konsens abgeschlossen ist.
 - **Sampling:** Die eingesetzten Claude-Modelle erlauben keine Festlegung der Temperatur. Die Schwankung zwischen Läufen wird für den Judge mit einer Stabilitätsprüfung beziffert.
+
+## Einsatz von KI-Werkzeugen
+
+Der Programmcode wurde überwiegend mit dem Coding-Agent Claude Code (Anthropic, Modell Claude Sonnet 5.5) erstellt: Codegenerierung, Implementierung einzelner Funktionen, Debugging, Refactoring und Prüfskripte. Kleinere Abschnitte wurden selbst programmiert. Architektur, Komponenten, Parameter und Prüfkriterien wurden selbst festgelegt; die Entscheidungen stehen mit Datum und Begründung in [rag/ENTSCHEIDUNGEN.md](rag/ENTSCHEIDUNGEN.md) und den README-Dateien der Unterordner. Die Codeänderungen wurden im Diff geprüft. Die Überarbeitung des Modells der Teilstudie B (`auswertung/teilstudie_b.py`) entstand mit Unterstützung von Claude Opus 5.5.
+
+Sprachmodelle, die Bestandteil der Untersuchung sind, stehen unter [Eingesetzte Modelle](#eingesetzte-modelle). Die vollständige Übersicht aller Hilfsmittel enthält Anhang I der Arbeit.
 
 ## Nicht im Repository
 
