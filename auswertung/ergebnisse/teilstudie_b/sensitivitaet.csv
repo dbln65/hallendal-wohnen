@@ -1,31 +1,64 @@
 szenario,kuerzel,parameter,roi_minus,roi_basis,roi_plus,spannweite,rang
-konservativ,t,Zeitersparnis je Ticket,-0.628008,-0.53501,-0.442012,0.185996,1
-konservativ,V,Ticketvolumen,-0.627929,-0.53501,-0.442131,0.185798,2
-konservativ,a,Adoptionsrate,-0.627929,-0.53501,-0.442131,0.185798,2
-konservativ,hk,Aufwand KB-Pflege,-0.45963,-0.53501,-0.591934,0.132304,4
-konservativ,hm,Aufwand Monitoring,-0.507531,-0.53501,-0.559585,0.052054,5
-konservativ,p,Personalkostensatz,-0.537728,-0.53501,-0.53318,0.004548,6
-konservativ,H,Hostingkosten,-0.532912,-0.53501,-0.537089,0.004176,7
-konservativ,c,Variable Kosten je Ticket,-0.534911,-0.53501,-0.535109,0.000198,8
-konservativ,r,Reduktion der Eskalationsquote,-0.53501,-0.53501,-0.53501,0.0,9
-konservativ,e,Zusatzzeit je Eskalation,-0.53501,-0.53501,-0.53501,0.0,9
-mittel,V,Ticketvolumen,18.423465,23.204416,27.955953,9.532488,1
-mittel,a,Adoptionsrate,18.423465,23.204416,27.955953,9.532488,1
-mittel,t,Zeitersparnis je Ticket,19.170346,23.204416,27.238485,8.068139,3
-mittel,hk,Aufwand KB-Pflege,26.964816,23.204416,20.335458,6.629357,4
-mittel,hm,Aufwand Monitoring,24.580319,23.204416,21.96897,2.611349,5
-mittel,r,Reduktion der Eskalationsquote,22.397602,23.204416,24.011229,1.613628,6
-mittel,e,Zusatzzeit je Eskalation,22.397602,23.204416,24.011229,1.613628,6
-mittel,p,Personalkostensatz,22.854252,23.204416,23.443626,0.589374,8
-mittel,H,Hostingkosten,23.415804,23.204416,22.996656,0.419148,9
-mittel,c,Variable Kosten je Ticket,23.279331,23.204416,23.129961,0.149371,10
-optimistisch,V,Ticketvolumen,345.970928,422.184656,494.785697,148.814769,1
-optimistisch,a,Adoptionsrate,345.970928,422.184656,494.785697,148.814769,1
-optimistisch,t,Zeitersparnis je Ticket,358.706957,422.184656,485.662354,126.955397,3
-optimistisch,hk,Aufwand KB-Pflege,472.253009,422.184656,381.696802,90.556206,4
-optimistisch,hm,Aufwand Monitoring,445.820609,422.184656,400.923665,44.896944,5
-optimistisch,r,Reduktion der Eskalationsquote,401.025423,422.184656,443.343889,42.318466,6
-optimistisch,e,Zusatzzeit je Eskalation,401.025423,422.184656,443.343889,42.318466,6
-optimistisch,p,Personalkostensatz,401.407475,422.184656,437.270569,35.863094,8
-optimistisch,c,Variable Kosten je Ticket,432.71366,422.184656,412.154748,20.558913,9
-optimistisch,H,Hostingkosten,429.516068,422.184656,415.098761,14.417307,10
+konservativ,t,Zeitersparnis je übernommenem Entwurf,-0.983653,-0.979566,-0.975479,0.008174,1
+konservativ,a,Adoptionsrate,-0.983458,-0.979566,-0.975765,0.007693,2
+konservativ,V,Ticketvolumen,-0.983452,-0.979566,-0.975773,0.007679,3
+konservativ,p,Personalkostensatz,-0.98337,-0.979566,-0.975889,0.007481,4
+konservativ,w,IT-Stundensatz,-0.975245,-0.979566,-0.982603,0.007357,5
+konservativ,mw,Wartung und Weiterentwicklung,-0.976488,-0.979566,-0.981931,0.005443,6
+konservativ,ge,Ersparnis bei bearbeitetem Entwurf,-0.980818,-0.979566,-0.978314,0.002504,7
+konservativ,ma,Entwicklung und Integration,-0.978634,-0.979566,-0.98042,0.001787,8
+konservativ,k,Kulanz je falscher Sachauskunft,-0.979397,-0.979566,-0.979732,0.000335,9
+konservativ,hk,Aufwand KB-Pflege,-0.9794,-0.979566,-0.979729,0.000329,10
+konservativ,gv,Mehraufwand bei verworfenem Entwurf,-0.979405,-0.979566,-0.979727,0.000322,11
+konservativ,u,Anteil unbemerkter Fehler,-0.979431,-0.979566,-0.979698,0.000266,12
+konservativ,f,Bearbeitungszeit Folgekontakt,-0.979493,-0.979566,-0.979639,0.000146,13
+konservativ,hm,Aufwand Qualitätssicherung,-0.9795,-0.979566,-0.979632,0.000132,14
+konservativ,hart,Aufwand je KB-Artikel,-0.979529,-0.979566,-0.979602,7.3e-05,15
+konservativ,tfte,Tickets je Servicekraft,-0.979575,-0.979566,-0.97956,1.5e-05,16
+konservativ,hsch,Schulung je Servicekraft,-0.979559,-0.979566,-0.979573,1.5e-05,17
+konservativ,hosting,Hostingkosten,-0.979561,-0.979566,-0.979571,1.1e-05,18
+konservativ,c,Variable Kosten je Ticket,-0.979566,-0.979566,-0.979566,1e-06,19
+konservativ,r,Reduktion der Eskalationsquote,-0.979566,-0.979566,-0.979566,0.0,20
+konservativ,e,Zusatzzeit je Eskalation,-0.979566,-0.979566,-0.979566,0.0,20
+mittel,a,Adoptionsrate,-0.320605,-0.16804,-0.021562,0.299043,1
+mittel,V,Ticketvolumen,-0.319706,-0.16804,-0.022802,0.296904,2
+mittel,p,Personalkostensatz,-0.317142,-0.16804,-0.026302,0.29084,3
+mittel,w,IT-Stundensatz,0.000581,-0.16804,-0.288025,0.288605,4
+mittel,t,Zeitersparnis je übernommenem Entwurf,-0.299464,-0.16804,-0.036617,0.262847,5
+mittel,mw,Wartung und Weiterentwicklung,-0.047674,-0.16804,-0.261394,0.213721,6
+mittel,ge,Ersparnis bei bearbeitetem Entwurf,-0.208837,-0.16804,-0.127244,0.081593,7
+mittel,ma,Entwicklung und Integration,-0.131448,-0.16804,-0.201674,0.070227,8
+mittel,r,Reduktion der Eskalationsquote,-0.203009,-0.16804,-0.133072,0.069937,9
+mittel,e,Zusatzzeit je Eskalation,-0.203009,-0.16804,-0.133072,0.069937,9
+mittel,u,Anteil unbemerkter Fehler,-0.152657,-0.16804,-0.182814,0.030157,11
+mittel,f,Bearbeitungszeit Folgekontakt,-0.155739,-0.16804,-0.179988,0.024249,12
+mittel,gv,Mehraufwand bei verworfenem Entwurf,-0.162504,-0.16804,-0.173577,0.011073,13
+mittel,hk,Aufwand KB-Pflege,-0.163163,-0.16804,-0.172861,0.009698,14
+mittel,k,Kulanz je falscher Sachauskunft,-0.163315,-0.16804,-0.172713,0.009398,15
+mittel,hm,Aufwand Qualitätssicherung,-0.166096,-0.16804,-0.169975,0.003879,16
+mittel,tfte,Tickets je Servicekraft,-0.169385,-0.16804,-0.167141,0.002244,17
+mittel,hart,Aufwand je KB-Artikel,-0.166961,-0.16804,-0.169116,0.002155,18
+mittel,hsch,Schulung je Servicekraft,-0.166961,-0.16804,-0.169116,0.002155,18
+mittel,hosting,Hostingkosten,-0.167728,-0.16804,-0.168352,0.000624,20
+mittel,c,Variable Kosten je Ticket,-0.167929,-0.16804,-0.168152,0.000223,21
+optimistisch,a,Adoptionsrate,10.656055,13.131427,15.462109,4.806054,1
+optimistisch,V,Ticketvolumen,10.699941,13.131427,15.404175,4.704234,2
+optimistisch,w,IT-Stundensatz,15.779033,13.131427,11.205491,4.573542,3
+optimistisch,p,Personalkostensatz,10.782363,13.131427,15.29761,4.515247,4
+optimistisch,t,Zeitersparnis je übernommenem Entwurf,11.17826,13.131427,15.084593,3.906333,5
+optimistisch,mw,Wartung und Weiterentwicklung,15.028285,13.131427,11.636024,3.392261,6
+optimistisch,r,Reduktion der Eskalationsquote,12.258308,13.131427,14.004546,1.746237,7
+optimistisch,e,Zusatzzeit je Eskalation,12.258308,13.131427,14.004546,1.746237,7
+optimistisch,ge,Ersparnis bei bearbeitetem Entwurf,12.520244,13.131427,13.74261,1.222366,9
+optimistisch,ma,Entwicklung und Integration,13.711779,13.131427,12.595124,1.116655,10
+optimistisch,f,Bearbeitungszeit Folgekontakt,13.555036,13.131427,12.731778,0.823258,11
+optimistisch,u,Anteil unbemerkter Fehler,13.544244,13.131427,12.741959,0.802286,12
+optimistisch,gv,Mehraufwand bei verworfenem Entwurf,13.216992,13.131427,13.045861,0.171131,13
+optimistisch,hk,Aufwand KB-Pflege,13.193389,13.131427,13.070003,0.123386,14
+optimistisch,tfte,Tickets je Servicekraft,13.067455,13.131427,13.174399,0.106944,15
+optimistisch,hsch,Schulung je Servicekraft,13.183025,13.131427,13.080203,0.102821,16
+optimistisch,hm,Aufwand Qualitätssicherung,13.16234,13.131427,13.100648,0.061692,17
+optimistisch,hart,Aufwand je KB-Artikel,13.148584,13.131427,13.114311,0.034273,18
+optimistisch,c,Variable Kosten je Ticket,13.145597,13.131427,13.117285,0.028312,19
+optimistisch,hosting,Hostingkosten,13.141364,13.131427,13.121504,0.01986,20
+optimistisch,k,Kulanz je falscher Sachauskunft,13.131427,13.131427,13.131427,0.0,21

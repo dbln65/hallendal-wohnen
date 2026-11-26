@@ -1,109 +1,163 @@
-# Teilstudie B: ROI/TCO-Modell
+# Teilstudie B: ROI/TCO-Modell (überarbeitete Fassung)
 
-Erzeugt mit `auswertung/teilstudie_b.py` am 2026-10-26. **Alle Werte sind Modellergebnisse und keine empirischen Messwerte** (DEMI 1.5). Gemessen sind nur die variablen Kosten je Ticket und für die Schwelle RAG gegenüber LLM-only die Latenzdifferenz (Strang 1); alle übrigen Eingangsgrößen sind Sekundärdaten oder Annahmen. Beträge netto, je Monat.
+Erzeugt mit `auswertung/teilstudie_b.py` am 2026-11-26. **Alle Werte sind Modellergebnisse und keine empirischen Messwerte.** Gemessen sind nur die variablen Kosten je Ticket, die Latenzdifferenz (Strang 1) und die Verteilung der Korrektheitsurteile (Strang 2). Beträge netto.
 
 ## Eingangsgrößen
 
-| Parameter | Einheit | Typ | konservativ | mittel | optimistisch |
+| Parameter | Einheit | Typ | konservativ | praxisnah | optimistisch |
 | --- | --- | --- | --- | --- | --- |
 | Ticketvolumen je Monat | Tickets | Annahme | 2.000 | 10.000 | 30.000 |
 | Adoptionsrate | Anteil der Tickets | Annahme | 40 % | 60 % | 80 % |
-| Zeitersparnis je unterstütztem Ticket | min | Annahme | 0,5 | 1,5 | 3,0 |
-| Personalkostensatz | €/h | Sekundärdaten | 33,20 | 33,20 | 33,20 |
-| Reduktion der Eskalationsquote | Prozentpunkte | Annahme | 0 | 2 | 5 |
+| Zeitersparnis je übernommenem Entwurf | min | Annahme | 0,5 | 1,5 | 3,0 |
+| Zeitersparnis bei bearbeitetem Entwurf (Anteil an t) | Anteil | Sekundärdaten | 80 % | 80 % | 80 % |
+| Mehraufwand bei verworfenem Entwurf (Anteil an t) | Anteil | Sekundärdaten | 20 % | 20 % | 20 % |
+| Anteil korrekter Entwürfe (RAG) | Anteil | Messwert | 54,2 % | 54,2 % | 54,2 % |
+| Anteil teilweise korrekter Entwürfe (RAG) | Anteil | Messwert | 29,2 % | 29,2 % | 29,2 % |
+| Anteil falscher Entwürfe (RAG) | Anteil | Messwert | 16,7 % | 16,7 % | 16,7 % |
+| Anteil falscher Entwürfe mit falscher Sachauskunft (RAG) | Anteil | Messwert | 10,8 % | 10,8 % | 10,8 % |
+| Anteil korrekter Entwürfe (LLM-only) | Anteil | Messwert | 3,3 % | 3,3 % | 3,3 % |
+| Anteil teilweise korrekter Entwürfe (LLM-only) | Anteil | Messwert | 39,2 % | 39,2 % | 39,2 % |
+| Anteil falscher Entwürfe (LLM-only) | Anteil | Messwert | 57,5 % | 57,5 % | 57,5 % |
+| Anteil falscher Entwürfe mit falscher Sachauskunft (LLM-only) | Anteil | Messwert | 4,2 % | 4,2 % | 4,2 % |
+| Anteil unbemerkt übernommener falscher Entwürfe | Anteil | Annahme | 10 % | 5 % | 2 % |
+| Reduktion der Eskalationsquote | Prozentpunkte | Annahme | 0,0 % | 2,0 % | 5,0 % |
 | Zusatzzeit je Eskalation | min | Annahme | 10 | 15 | 20 |
-| Variable Kosten je Ticket (RAG) | € | Messwert | 0,000635 | 0,000635 | 0,000635 |
+| Personalkostensatz Kundenservice | €/h | Sekundärdaten | 33,20 | 33,20 | 33,20 |
+| IT-Stundensatz (Software- und Webentwicklung) | €/h | Sekundärdaten | 90,00 | 90,00 | 90,00 |
+| Arbeitsstunden je Personenmonat | h | Annahme | 160 | 160 | 160 |
+| Entwicklung und Systemintegration | Entwicklermonate | Annahme | 4,5 | 3,0 | 1,5 |
+| Artikel der Knowledge Base | Artikel | Datenbasis | 40 | 40 | 40 |
+| Aufwand je Artikel beim Aufbau der Knowledge Base | h | Annahme | 2,0 | 1,0 | 0,5 |
+| Tickets je Servicekraft und Monat | Tickets | Annahme | 1.000 | 1.000 | 1.000 |
+| Schulung je Servicekraft | h | Annahme | 8 | 4 | 2 |
+| Wartung und Weiterentwicklung | Entwicklermonate je Jahr | Annahme | 4,5 | 3,0 | 1,5 |
+| Aufwand KB-Pflege | h/Monat | Annahme | 10 | 5 | 2 |
+| Aufwand Qualitätssicherung (Stichprobenprüfung) | h/Monat | Annahme | 4 | 2 | 1 |
 | Serverpreis Hetzner CX33 (4 vCPU, 8 GB RAM, 80 GB) | €/Monat | Sekundärdaten | 8,49 | 8,49 | 8,49 |
 | Primäre IPv4-Adresse | €/Monat | Sekundärdaten | 0,50 | 0,50 | 0,50 |
 | Backup-Aufschlag | Anteil am Serverpreis | Sekundärdaten | 20 % | 20 % | 20 % |
-| Aufwand KB-Pflege | h/Monat | Annahme | 10 | 5 | 2 |
-| Aufwand Monitoring | h/Monat | Annahme | 4 | 2 | 1 |
+| Variable Kosten je Ticket (RAG) | € | Messwert | 0,000635 | 0,000635 | 0,000635 |
+| Bearbeitungszeit eines Folgekontakts | min | Annahme | 20 | 15 | 10 |
+| Kulanz je unbemerkter falscher Sachauskunft | € | Annahme | 39,00 | 4,95 | 0,00 |
+| Betrachtungszeitraum | Monate | Annahme | 36 | 36 | 36 |
+| RAG-spezifischer Anteil an Entwicklung und Wartung | Anteil | Annahme | 33 % | 33 % | 33 % |
 | Variable Kosten je Ticket (LLM-only) | € | Messwert | 0,000322 | 0,000322 | 0,000322 |
 | Latenzdifferenz RAG minus LLM-only | s | Messwert | 1,02 | 1,02 | 1,02 |
 
-Quellen und Begründungen: `auswertung/README.md`, Entscheidungen B-01 bis B-09.
+Anzahl Urteile RAG: {'korrekt': 65, 'teilweise': 35, 'falsch': 20, 'falsch_ohne_rueckfrage': 13, 'n': 120}; LLM-only: {'korrekt': 4, 'teilweise': 47, 'falsch': 69, 'falsch_ohne_rueckfrage': 5, 'n': 120}.
 
-## Tabelle: Monatlicher Nutzen, Kosten und ROI je Szenario
+## Vergleich A: RAG-gestütztes Agent-Assist gegenüber Kundenservice ohne KI
 
-| Größe | konservativ | mittel | optimistisch |
+| Größe | konservativ | praxisnah | optimistisch |
 | --- | --- | --- | --- |
 | Unterstützte Tickets | 800 | 6.000 | 24.000 |
-| Nutzen aus Zeitersparnis | 221,33 € | 4.980,00 € | 39.840,00 € |
+| Nutzenfaktor RAG (qualitätsgewichtet) | 0,762 | 0,752 | 0,746 |
+| Nutzen aus Zeitersparnis (netto nach Prüfung und Korrektur) | 168,58 € | 3.743,30 € | 29.707,36 € |
 | Nutzen aus vermiedenen Eskalationen | 0,00 € | 996,00 € | 13.280,00 € |
-| **Nutzen gesamt** | 221,33 € | 5.976,00 € | 53.120,00 € |
-| Hostingkosten | 10,69 € | 10,69 € | 10,69 € |
+| Nutzen gesamt | 168,58 € | 4.739,30 € | 42.987,36 € |
+| Wartung und Weiterentwicklung | 5.400,00 € | 3.600,00 € | 1.800,00 € |
 | KB-Pflege | 332,00 € | 166,00 € | 66,40 € |
-| Monitoring | 132,80 € | 66,40 € | 33,20 € |
+| Qualitätssicherung | 132,80 € | 66,40 € | 33,20 € |
+| Hosting (Server, IPv4, Backup) | 10,69 € | 10,69 € | 10,69 € |
 | Variable Kosten (Tokens, Embeddings) | 0,51 € | 3,81 € | 15,24 € |
-| **Kosten gesamt (TCO)** | 476,00 € | 246,90 € | 125,52 € |
-| **Nettonutzen** | −254,66 € | 5.729,10 € | 52.994,48 € |
-| **Modellierter ROI** | −54 % | 2.320 % | 42.218 % |
-| Anteil variable Kosten an den Kosten | 0,11 % | 1,54 % | 12,14 % |
+| Kosten je Folgekontakt | 11,07 € | 8,30 € | 5,53 € |
+| Fehlerfolgekosten (Folgekontakte und Kulanz) | 485,56 € | 575,88 € | 442,67 € |
+| Laufende Kosten gesamt | 6.361,55 € | 4.422,77 € | 2.368,19 € |
+| Laufender Nettonutzen | −6.192,97 € | 316,53 € | 40.619,17 € |
+| Entwicklung und Systemintegration (einmalig) | 64.800,00 € | 43.200,00 € | 21.600,00 € |
+| Aufbau der Knowledge Base (einmalig) | 2.656,00 € | 1.328,00 € | 664,00 € |
+| Zu schulende Servicekräfte | 2,0 | 10,0 | 30,0 |
+| Schulung (einmalig) | 531,20 € | 1.328,00 € | 1.992,00 € |
+| Einmalige Kosten gesamt | 67.987,20 € | 45.856,00 € | 24.256,00 € |
+| Nutzen im Betrachtungszeitraum | 6.068,96 € | 170.614,80 € | 1.547.544,96 € |
+| Kosten im Betrachtungszeitraum (TCO) | 297.003,05 € | 205.075,80 € | 109.510,88 € |
+| Nettonutzen im Betrachtungszeitraum | −290.934,09 € | −34.461,00 € | 1.438.034,08 € |
+| Modellierter ROI im Betrachtungszeitraum | −98,0 % | −16,8 % | 1.313,1 % |
+| Amortisationsdauer der einmaligen Kosten | keine | 144,9 | 0,6 |
+| Deckungsbeitrag je unterstütztem Ticket | −0,3969 | 0,6933 | 1,7721 |
+| Break-even-Ticketvolumen im Betrachtungszeitraum | nicht erreichbar | 12.322 | 1.787 |
+| Break-even beim angenommenen Volumen erreicht | nein | nein | ja |
+| Kontrolle: Nettonutzen beim Break-even-Volumen (soll 0) | – | 0,00 € | −0,00 € |
 
-## Break-even
+## Plausibilitätsprüfung
 
-Ticketvolumen je Monat, ab dem der Nutzen die Kosten deckt (übrige Parameter auf dem Szenariowert; aufgerundet auf ganze Tickets). Das Modell ist im Ticketvolumen linear; der Wert wird daher geschlossen berechnet und entspricht dem Ergebnis der Zielwertsuche (B-06).
-
-| | konservativ | mittel | optimistisch |
+| Größe | konservativ | praxisnah | optimistisch |
 | --- | --- | --- | --- |
-| Break-even-Ticketvolumen | 4.307 | 408 | 63 |
-| angenommenes Ticketvolumen | 2.000 | 10.000 | 30.000 |
-| Break-even erreicht | nein | ja | ja |
+| Implizite Bearbeitungszeit je Ticket ohne KI | 9,6 | 9,6 | 9,6 |
+| Zeitersparnis je übernommenem Entwurf in % der Bearbeitungszeit | 5,2 % | 15,6 % | 31,2 % |
+| Mittlere Netto-Zeitersparnis je unterstütztem Ticket in % der Bearbeitungszeit | 4,0 % | 11,7 % | 23,3 % |
+| Nutzen in % der Personalkosten des Serviceteams | 1,6 % | 8,9 % | 27,0 % |
 
-## Amortisationssicht (Ergänzung, B-08)
+## Vergleich B: RAG gegenüber LLM-only
 
-Höchste einmalige Investition (Einführung, Integration, Schulung), die der monatliche Nettonutzen in der jeweiligen Frist zurückverdient; ohne Abzinsung.
-
-| Frist | konservativ | mittel | optimistisch |
+| Größe | konservativ | praxisnah | optimistisch |
 | --- | --- | --- | --- |
-| 12 Monate | keine Amortisation | 68.749 € | 635.934 € |
-| 24 Monate | keine Amortisation | 137.498 € | 1.271.867 € |
-| 36 Monate | keine Amortisation | 206.248 € | 1.907.801 € |
-
-## Schwelle RAG gegenüber LLM-only (Ergänzung, B-09)
-
-Zusätzliche Zeitersparnis je unterstütztem Ticket, die RAG gegenüber LLM-only erbringen muss, damit sich Hosting, KB-Pflege und die höheren Tokenkosten tragen; zuzüglich der gemessenen Latenzdifferenz als Wartezeit.
-
-| Größe | konservativ | mittel | optimistisch |
-| --- | --- | --- | --- |
-| Mehrkosten RAG je Monat | 342,94 € | 178,56 € | 84,59 € |
-| Zeitersparnis zur Deckung der Mehrkosten (s/Ticket) | 46,5 | 3,2 | 0,4 |
-| Latenzdifferenz (s/Ticket) | 1,02 | 1,02 | 1,02 |
-| **Erforderliche zusätzliche Zeitersparnis (s/Ticket)** | 47,5 | 4,2 | 1,4 |
+| Nutzenfaktor LLM-only (qualitätsgewichtet) | 0,301 | 0,266 | 0,245 |
+| Mehrnutzen aus Zeitersparnis | 102,03 € | 2.417,79 € | 19.927,97 € |
+| Vermiedene Fehlerfolgekosten | 153,51 € | 917,75 € | 1.084,53 € |
+| Mehrnutzen RAG gesamt | 255,55 € | 3.335,54 € | 21.012,50 € |
+| RAG-Anteil an Wartung und Weiterentwicklung | 1.800,00 € | 1.200,00 € | 600,00 € |
+| Mehrkosten Tokens und Embeddings | 0,25 € | 1,88 € | 7,50 € |
+| Wartezeit durch längere Antwortzeit | 7,53 € | 56,48 € | 225,92 € |
+| Laufende Mehrkosten RAG gesamt | 2.150,47 € | 1.435,05 € | 910,52 € |
+| Einmalige Mehrkosten RAG | 24.256,00 € | 15.728,00 € | 7.864,00 € |
+| Laufender Netto-Mehrnutzen | −1.894,92 € | 1.900,49 € | 20.101,98 € |
+| Amortisationsdauer der einmaligen Mehrkosten | keine | 8,3 | 0,4 |
+| ROI der Mehrinvestition im Betrachtungszeitraum | −91,0 % | 78,2 % | 1.761,2 % |
 
 ## Sensitivität (One-at-a-time, ±20 %)
 
-Rangfolge nach der Spannweite des ROI zwischen −20 % und +20 %; alle übrigen Parameter auf dem Szenariowert.
+Rangfolge nach der Spannweite des ROI im Betrachtungszeitraum; alle übrigen Parameter auf dem Szenariowert. Pp. = Prozentpunkte.
 
-| konservativ | mittel | optimistisch |
+| konservativ | praxisnah | optimistisch |
 | --- | --- | --- |
-| 1. Zeitersparnis je Ticket (19 Pp.) | 1. Ticketvolumen (953 Pp.) | 1. Ticketvolumen (14.881 Pp.) |
-| 2. Ticketvolumen (19 Pp.) | 1. Adoptionsrate (953 Pp.) | 1. Adoptionsrate (14.881 Pp.) |
-| 2. Adoptionsrate (19 Pp.) | 3. Zeitersparnis je Ticket (807 Pp.) | 3. Zeitersparnis je Ticket (12.696 Pp.) |
-| 4. Aufwand KB-Pflege (13 Pp.) | 4. Aufwand KB-Pflege (663 Pp.) | 4. Aufwand KB-Pflege (9.056 Pp.) |
-| 5. Aufwand Monitoring (5,2 Pp.) | 5. Aufwand Monitoring (261 Pp.) | 5. Aufwand Monitoring (4.490 Pp.) |
-| 6. Personalkostensatz (0,5 Pp.) | 6. Reduktion der Eskalationsquote (161 Pp.) | 6. Reduktion der Eskalationsquote (4.232 Pp.) |
-| 7. Hostingkosten (0,4 Pp.) | 6. Zusatzzeit je Eskalation (161 Pp.) | 6. Zusatzzeit je Eskalation (4.232 Pp.) |
-| 8. Variable Kosten je Ticket (0,0 Pp.) | 8. Personalkostensatz (59 Pp.) | 8. Personalkostensatz (3.586 Pp.) |
-| 9. Reduktion der Eskalationsquote (0,0 Pp.) | 9. Hostingkosten (42 Pp.) | 9. Variable Kosten je Ticket (2.056 Pp.) |
-| 9. Zusatzzeit je Eskalation (0,0 Pp.) | 10. Variable Kosten je Ticket (15 Pp.) | 10. Hostingkosten (1.442 Pp.) |
+| 1. Zeitersparnis je übernommenem Entwurf (0,8 Pp.) | 1. Adoptionsrate (30 Pp.) | 1. Adoptionsrate (481 Pp.) |
+| 2. Adoptionsrate (0,8 Pp.) | 2. Ticketvolumen (30 Pp.) | 2. Ticketvolumen (470 Pp.) |
+| 3. Ticketvolumen (0,8 Pp.) | 3. Personalkostensatz (29 Pp.) | 3. IT-Stundensatz (457 Pp.) |
+| 4. Personalkostensatz (0,7 Pp.) | 4. IT-Stundensatz (29 Pp.) | 4. Personalkostensatz (452 Pp.) |
+| 5. IT-Stundensatz (0,7 Pp.) | 5. Zeitersparnis je übernommenem Entwurf (26 Pp.) | 5. Zeitersparnis je übernommenem Entwurf (391 Pp.) |
+| 6. Wartung und Weiterentwicklung (0,5 Pp.) | 6. Wartung und Weiterentwicklung (21 Pp.) | 6. Wartung und Weiterentwicklung (339 Pp.) |
+| 7. Ersparnis bei bearbeitetem Entwurf (0,3 Pp.) | 7. Ersparnis bei bearbeitetem Entwurf (8,2 Pp.) | 7. Reduktion der Eskalationsquote (175 Pp.) |
+| 8. Entwicklung und Integration (0,2 Pp.) | 8. Entwicklung und Integration (7,0 Pp.) | 7. Zusatzzeit je Eskalation (175 Pp.) |
+| 9. Kulanz je falscher Sachauskunft (0,0 Pp.) | 9. Reduktion der Eskalationsquote (7,0 Pp.) | 9. Ersparnis bei bearbeitetem Entwurf (122 Pp.) |
+| 10. Aufwand KB-Pflege (0,0 Pp.) | 9. Zusatzzeit je Eskalation (7,0 Pp.) | 10. Entwicklung und Integration (112 Pp.) |
+| 11. Mehraufwand bei verworfenem Entwurf (0,0 Pp.) | 11. Anteil unbemerkter Fehler (3,0 Pp.) | 11. Bearbeitungszeit Folgekontakt (82 Pp.) |
+| 12. Anteil unbemerkter Fehler (0,0 Pp.) | 12. Bearbeitungszeit Folgekontakt (2,4 Pp.) | 12. Anteil unbemerkter Fehler (80 Pp.) |
+| 13. Bearbeitungszeit Folgekontakt (0,0 Pp.) | 13. Mehraufwand bei verworfenem Entwurf (1,1 Pp.) | 13. Mehraufwand bei verworfenem Entwurf (17 Pp.) |
+| 14. Aufwand Qualitätssicherung (0,0 Pp.) | 14. Aufwand KB-Pflege (1,0 Pp.) | 14. Aufwand KB-Pflege (12 Pp.) |
+| 15. Aufwand je KB-Artikel (0,0 Pp.) | 15. Kulanz je falscher Sachauskunft (0,9 Pp.) | 15. Tickets je Servicekraft (11 Pp.) |
+| 16. Tickets je Servicekraft (0,0 Pp.) | 16. Aufwand Qualitätssicherung (0,4 Pp.) | 16. Schulung je Servicekraft (10 Pp.) |
+| 17. Schulung je Servicekraft (0,0 Pp.) | 17. Tickets je Servicekraft (0,2 Pp.) | 17. Aufwand Qualitätssicherung (6,2 Pp.) |
+| 18. Hostingkosten (0,0 Pp.) | 18. Aufwand je KB-Artikel (0,2 Pp.) | 18. Aufwand je KB-Artikel (3,4 Pp.) |
+| 19. Variable Kosten je Ticket (0,0 Pp.) | 18. Schulung je Servicekraft (0,2 Pp.) | 19. Variable Kosten je Ticket (2,8 Pp.) |
+| 20. Reduktion der Eskalationsquote (0,0 Pp.) | 20. Hostingkosten (0,1 Pp.) | 20. Hostingkosten (2,0 Pp.) |
+| 20. Zusatzzeit je Eskalation (0,0 Pp.) | 21. Variable Kosten je Ticket (0,0 Pp.) | 21. Kulanz je falscher Sachauskunft (0,0 Pp.) |
 
-Pp. = Prozentpunkte des ROI; gleiche Spannweite ergibt denselben Rang. Ticketvolumen und Adoptionsrate gehen nur als Produkt (unterstützte Tickets) in das Modell ein und wirken deshalb gleich stark; dasselbe gilt für Reduktion der Eskalationsquote und Zusatzzeit je Eskalation. Im konservativen Szenario ist die Reduktion der Eskalationsquote 0; beide Eskalationsparameter haben dort bei relativer Variation keine Wirkung.
-
-Szenario mittel im Einzelnen:
+Praxisnahes Szenario im Einzelnen:
 
 | Parameter | ROI bei −20 % | ROI bei +20 % | Spannweite (Pp.) |
 | --- | --- | --- | --- |
-| Ticketvolumen | 1.842 % | 2.796 % | 953 |
-| Adoptionsrate | 1.842 % | 2.796 % | 953 |
-| Zeitersparnis je Ticket | 1.917 % | 2.724 % | 807 |
-| Aufwand KB-Pflege | 2.696 % | 2.034 % | 663 |
-| Aufwand Monitoring | 2.458 % | 2.197 % | 261 |
-| Reduktion der Eskalationsquote | 2.240 % | 2.401 % | 161 |
-| Zusatzzeit je Eskalation | 2.240 % | 2.401 % | 161 |
-| Personalkostensatz | 2.285 % | 2.344 % | 59 |
-| Hostingkosten | 2.342 % | 2.300 % | 42 |
-| Variable Kosten je Ticket | 2.328 % | 2.313 % | 15 |
+| Adoptionsrate | −32,1 % | −2,2 % | 30 |
+| Ticketvolumen | −32,0 % | −2,3 % | 30 |
+| Personalkostensatz | −31,7 % | −2,6 % | 29 |
+| IT-Stundensatz | 0,1 % | −28,8 % | 29 |
+| Zeitersparnis je übernommenem Entwurf | −29,9 % | −3,7 % | 26 |
+| Wartung und Weiterentwicklung | −4,8 % | −26,1 % | 21 |
+| Ersparnis bei bearbeitetem Entwurf | −20,9 % | −12,7 % | 8,2 |
+| Entwicklung und Integration | −13,1 % | −20,2 % | 7,0 |
+| Reduktion der Eskalationsquote | −20,3 % | −13,3 % | 7,0 |
+| Zusatzzeit je Eskalation | −20,3 % | −13,3 % | 7,0 |
+| Anteil unbemerkter Fehler | −15,3 % | −18,3 % | 3,0 |
+| Bearbeitungszeit Folgekontakt | −15,6 % | −18,0 % | 2,4 |
+| Mehraufwand bei verworfenem Entwurf | −16,3 % | −17,4 % | 1,1 |
+| Aufwand KB-Pflege | −16,3 % | −17,3 % | 1,0 |
+| Kulanz je falscher Sachauskunft | −16,3 % | −17,3 % | 0,9 |
+| Aufwand Qualitätssicherung | −16,6 % | −17,0 % | 0,4 |
+| Tickets je Servicekraft | −16,9 % | −16,7 % | 0,2 |
+| Aufwand je KB-Artikel | −16,7 % | −16,9 % | 0,2 |
+| Schulung je Servicekraft | −16,7 % | −16,9 % | 0,2 |
+| Hostingkosten | −16,8 % | −16,8 % | 0,1 |
+| Variable Kosten je Ticket | −16,8 % | −16,8 % | 0,0 |
 
 ![break_even.png](break_even.png)
 
